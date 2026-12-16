@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Engineering portfolio showcasing selected robotics, automation, and software projects.">
+  <title>Marcus Weidemann Erke | Engineering Portfolio</title>
+  <style>
+    /* Custom lettering for the name only. */
+    @font-face {
+      font-family: "Erke Runic";
+      src: url("assets/erke-runic.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+
+    :root {
+      --graphite: #262629;
+      --silver: #eeedeb;
+      --copy: #48484d;
+      --muted: #5b5b61;
+      --orange: #a33a00;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 66% 740px at 0 0, #d4d2cf, transparent 95%),
+        radial-gradient(ellipse 70% 800px at 105% 440px, #dcdde0, transparent 95%),
+        radial-gradient(ellipse 65% 540px at 50% 100%, #fafaf9, transparent),
+        linear-gradient(#f7f7f6, var(--silver) 860px);
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      color: var(--graphite);
+      font: 17px/1.48 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: -.015em;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.08; letter-spacing: -.04em; }
+    h2 { font-size: clamp(32px, 3vw, 44px); letter-spacing: -.035em; }
+    h3 { font-size: 20px; letter-spacing: -.025em; }
+    p { color: var(--copy); }
+    a, button { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 3px solid #376b98; outline-offset: 4px; }
+    ::selection { background: #c1d8ec; color: #1d2630; }
+    .wrap { width: min(1120px, 90%); margin: auto; }
+
+    /* Navigation and introduction */
+    header {
+      position: sticky;
+      top: 0;
+      background: #f7f7f6ed;
+      backdrop-filter: blur(20px);
+      z-index: 5;
+    }
+    /* Blend the navigation into the page until content scrolls beneath it. */
+    @supports (animation-timeline: scroll()) {
+      @keyframes reveal-nav {
+        from { background-color: transparent; backdrop-filter: none; }
+        to { background-color: #f7f7f6ed; backdrop-filter: blur(20px); }
+      }
+      header {
+        background: transparent;
+        backdrop-filter: none;
+        animation: reveal-nav auto linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 64px;
+      }
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      height: 64px;
+      font-size: 14px;
+    }
+    nav a { padding-block: 12px; }
+    nav a:hover, #projects a:hover { color: var(--orange); }
+    .intro {
+      --name-gap: clamp(30px, 3.2vw, 48px);
+      --nav-inset: 24px;
+    }
+    .intro h1 {
+      font-size: clamp(46px, 6.4vw, 84px);
+      font-family: "Erke Runic", "Segoe UI", sans-serif;
+      font-weight: 500;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .042em;
+      /* Account for the space below the nav text and the runic capitals. */
+      padding-top: max(0px, calc(var(--name-gap) - var(--nav-inset) - .04em));
+      margin-bottom: var(--name-gap);
+    }
+    .profile { display: grid; grid-template-columns: 33% 1fr; align-items: center; gap: 8%; }
+    .portrait {
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      object-fit: cover;
+      object-position: 50% 99%;
+      border-radius: 32px;
+    }
+    .intro p {
+      font-size: clamp(18px, 1.53vw, 22px);
+      line-height: 1.45;
+      letter-spacing: -.018em;
+      text-wrap: pretty;
+    }
+    .intro p + p { margin-top: 16px; }
+
+    /* Pangstart cover */
+    #experience { padding: clamp(40px, 5vw, 68px) 0 22px; }
+    .tile {
+      position: relative;
+      isolation: isolate;
+      border-radius: 30px;
+      overflow: hidden;
+      color: white;
+      background: #171718;
+      aspect-ratio: 2.12;
+    }
+    .tile img, .tile::after, .open {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .tile img { object-fit: cover; object-position: center 54%; z-index: -2; }
+    .tile::after { content: ""; background: linear-gradient(0deg, #19191bef, transparent 68%); z-index: -1; }
+    .caption { position: absolute; bottom: 9%; left: 5%; right: 13%; }
+    .caption p { color: white; font-weight: 500; font-size: 18px; margin-bottom: 7px; }
+    .caption h2 { font-size: clamp(44px, 5.1vw, 76px); letter-spacing: -.04em; }
+    .open { border-radius: inherit; }
+    .open:focus-visible { outline-offset: -6px; outline-color: white; }
+    .plus, .close {
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 29px;
+      line-height: 1;
+      width: 46px;
+      height: 46px;
+    }
+    .plus { position: absolute; bottom: 10%; right: 5%; background: #ff862f; color: #23190f; }
+    .open:hover .plus { background: #ff9f55; }
+    .credit { font-size: 12px; text-align: right; padding: 7px 16px 0; color: var(--muted); }
+
+    /* Projects */
+    #projects h2 { margin: 12px 0 22px; }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .category {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(24px, 3.5vw, 44px) clamp(22px, 3vw, 38px);
+      background: #fcfcfb;
+      border-radius: 24px;
+      font-size: clamp(22px, 2.35vw, 30px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.04em;
+    }
+    .category svg {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      padding: 9px;
+      border-radius: 50%;
+      background: #eeedeb;
+    }
+    .category:is(:hover, :focus-visible) svg { background: var(--orange); color: white; }
+    @media (prefers-reduced-motion: no-preference) {
+      .category, .category svg { transition: color .16s, background-color .16s; }
+    }
+    @media (max-width: 700px) {
+      #projects h2 { font-size: 27px; margin-bottom: 16px; }
+      .categories { grid-template-columns: 1fr; gap: 12px; }
+      .category { border-radius: 20px; padding: 20px; font-size: 21px; }
+    }
+
+    /* Contact and footer */
+    .contact {
+      text-align: center;
+      padding: clamp(60px, 7vw, 94px) 6%;
+    }
+    .contact h2 { font-size: clamp(42px, 5vw, 72px); }
+    .contact p { max-width: 660px; margin: 18px auto 28px; font-size: 20px; text-wrap: balance; line-height: 1.4; }
+    .social { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 40px;
+      background: #0a66c2;
+      color: white;
+      font-size: 16px;
+    }
+    .social svg { width: 20px; height: 20px; fill: currentColor; }
+    .social a:hover { background: #004182; }
+    .social .github { background: var(--graphite); }
+    .social .github:hover { background: #414145; }
+    footer { padding: 24px 0; color: var(--muted); font-size: 13px; }
+    .footer-row, .control, .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .footer-row { flex-wrap: wrap; }
+dialog a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Event gallery */
+    dialog {
+      border: none;
+      border-radius: 24px;
+      width: min(90%, 760px);
+      padding: 28px;
+      color: var(--graphite);
+      background: #fcfcfb;
+      max-height: 90dvh;
+    }
+    dialog::backdrop { background: #0009; }
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog h2 { font-size: 30px; }
+    .close { width: 38px; height: 38px; font-size: 22px; background: #faf9f7; }
+    .close:hover { background: #dce8f3; }
+    dialog p { margin: 16px 0; }
+    .enlarge { display: block; width: 100%; cursor: zoom-in; border-radius: 12px; }
+    #event-photo { display: block; width: 100%; height: 40vh; object-fit: contain; background: var(--silver); border-radius: 12px; }
+    .control { margin-top: 12px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .control button { padding: 8px; color: var(--graphite); }
+    .control button:hover { color: var(--orange); text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .profile { gap: 5%; }
+      .tile { aspect-ratio: 1.7; }
+      nav { gap: 18px; }
+    }
+    @media (max-width: 730px) {
+      nav { height: 56px; justify-content: center; gap: clamp(16px, 8vw, 48px); }
+      .intro { --name-gap: 24px; --nav-inset: 20px; }
+      .intro h1 { font-size: clamp(24px, 7.4vw, 54px); line-height: 1.03; text-wrap: balance; }
+      .profile { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+      .portrait { aspect-ratio: 1.27; object-position: 50% 63%; border-radius: 24px; max-height: 380px; }
+      .intro p { font-size: 17px; }
+      .intro p + p { margin-top: 12px; }
+      #experience { padding: 36px 0 16px; }
+      .tile { aspect-ratio: 1.02; border-radius: 22px; }
+      .caption { left: 6%; right: 19%; bottom: 8%; }
+      .caption p { font-size: 14px; line-height: 1.25; max-width: 190px; }
+      .caption h2 { font-size: clamp(26px, 8.2vw, 46px); }
+      .plus { width: 34px; height: 34px; font-size: 23px; bottom: 8%; }
+      .contact { padding: 58px 5%; }
+      .contact p { font-size: 17px; }
+      .social a { padding: 12px 18px; font-size: 15px; }
+      .social { gap: 10px; }
+      dialog { padding: 18px; }
+      dialog h2 { font-size: 24px; }
+      .control { font-size: 12px; }
+      .control button { padding: 8px 2px; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/typography.css">
+  <link rel="stylesheet" href="assets/pangstart-viewer.css?v=rapid-clicks">
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a href="#experience">Activities</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Connect</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" id="about">
+      <h1 class="wrap">Marcus Weidemann Erke</h1>
+      <div class="wrap profile">
+        <img class="portrait" src="assets/profile.jpg" alt="Portrait of Marcus Weidemann Erke" fetchpriority="high">
+        <div>
+          <p>I’m in the final year of my master’s degree in Robotics and Control at OsloMet. I hold a bachelor’s degree in Electrical and Electronics Engineering.</p>
+          <p>I’ll study at the University of Oslo’s School of Entrepreneurship from January to May. As part of the same program, I’ll then spend June through August at UC Berkeley.</p>
+          <p>I enjoy working across software, control systems, and hands-on engineering. Here, I share selected university and personal projects through descriptions, images, demonstrations, and results.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id="experience" aria-label="Hackathons and other experience">
+        <div class="tile">
+          <img src="assets/pangstart/pangstart1.jpg" alt="The team pitching its business idea in front of a seated audience" width="1170" height="752">
+          <div class="caption">
+            <p>Entrepreneurship &amp; Innovation Hackathon</p>
+            <h2>Pangstart 2026</h2>
+          </div>
+          <a class="open" href="experience/hackathon.html" aria-label="Read about Pangstart 2026 and view six photos">
+            <span class="plus" aria-hidden="true">+</span>
+          </a>
+        </div>
+        <div class="credit" lang="nb">Foto: Stefan Borup</div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="categories">
+          <a class="category" href="projects/school.html">
+            School Projects
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12h16m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+          <a class="category" href="projects/personal.html">
+            Personal Projects
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12h16m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section class="contact" id="contact">
+      <h2>Let’s connect.</h2>
+      <p>Connect with me on LinkedIn if you have a question about a project or want to talk about my work. You can browse my public code on GitHub, and I'm happy to share more project details or source code where I can.</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/marcus-weidemann-erke/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.61 0 4.27 2.37 4.27 5.46v6.28ZM5.33 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14Zm1.78 13.02H3.55V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+        <a class="github" href="https://github.com/mwe02" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.55.74.55 1.49l-.01 2.3c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-row">
+      <span>© 2026 Marcus Weidemann Erke</span>
+      <span>Built with HTML &amp; CSS · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="event-title">
+    <div class="head">
+      <h2 id="event-title">Pangstart 2026</h2>
+      <button class="close" aria-label="Close" autofocus>×</button>
+    </div>
+    <p class="lead">I participated in Pangstart 2026, a 72-hour entrepreneurship and innovation hackathon where founders, students, and mentors worked together to test and develop early-stage business ideas.</p>
+    <p class="lead">I worked with a founder, a mentor, and two other students to develop the founder's business idea. Each day brought a different challenge. I helped interview users, worked on a survey and a business plan, and took part in several pitches and the Q&amp;A sessions that followed.</p>
+    <button class="enlarge" aria-label="View full-screen photo" aria-haspopup="dialog" aria-controls="photo-viewer">
+      <img id="event-photo" alt="">
+    </button>
+    <div class="control">
+      <button id="prev">Previous</button>
+      <span lang="nb" id="credit"></span>
+      <span id="count" aria-live="polite"></span>
+      <button id="next">Next</button>
+    </div>
+    <p><a href="experience/hackathon.html">View full event page and photos</a></p>
+  </dialog>
+
+  <script type="application/json" id="pangstart-photos">
+    [
+      {"src": "assets/pangstart/pangstart1.jpg", "alt": "The team pitching its business idea in front of a seated audience", "credit": "Foto: Stefan Borup"},
+      {"src": "assets/pangstart/pangstart2.jpg", "alt": "Presenters sharing findings from business interviews", "credit": "Foto: Julie Østmoe"},
+      {"src": "assets/pangstart/pangstart3.jpg", "alt": "Team members working on laptops around a conference table", "credit": "Foto: Julie Østmoe"},
+      {"src": "assets/pangstart/pangstart4.jpg", "alt": "Three attendees walking and talking outside Losby Gods", "credit": "Foto: Julie Østmoe"},
+      {"src": "assets/pangstart/pangstart5.jpg", "alt": "A speaker addressing attendees in the main hall at Losby Gods", "credit": "Foto: Julie Østmoe"},
+      {"src": "assets/pangstart/pangstart.jpg", "alt": "Five team members posing around the table where they worked", "credit": "Foto: Julie Østmoe"}
+    ]
+  </script>
+  <script src="assets/pangstart-viewer.js?v=rapid-clicks"></script>
+</body>
+</html>

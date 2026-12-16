@@ -1,0 +1,22 @@
+@font-face {
+  font-family: "Inter";
+  src: url("inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("spacegrotesk.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+body { font-family: "Inter", "Segoe UI", Arial, sans-serif; }
+nav { font-weight: 500; }
+
+/* The personal wordmark and numbered spans retain their own runic faces. */
+h1, h2, h3, .category, .library > a[id], .project-cards a {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 600;
+}
